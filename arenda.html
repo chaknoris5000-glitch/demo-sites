@@ -114,7 +114,7 @@
   .head-contact #phone{color:#2b2b2b}
   .hero{
     background-color:#2b2b2b;
-    background-image:linear-gradient(90deg,#2b2b2b 0%,rgba(15,59,52,.95) 38%,rgba(15,59,52,.68) 58%,rgba(15,59,52,.28) 100%),url('hero-arenda.jpg');
+    background-image:linear-gradient(90deg,#2b2b2b 0%,rgba(15,59,52,.95) 38%,rgba(15,59,52,.68) 58%,rgba(15,59,52,.28) 100%),url('hero-map.svg');
     background-position:center,right center;
     background-size:auto,auto 100%;
     background-repeat:no-repeat;
@@ -153,12 +153,12 @@
   footer{color:#7a7a7a}
   .legal{border-color:#e6e6e6}
   @media(max-width:760px){
-    .hero{background-image:linear-gradient(180deg,rgba(15,59,52,.94) 0%,rgba(15,59,52,.88) 60%,rgba(15,59,52,.65) 100%),url('hero-arenda.jpg');background-position:center,center bottom;background-size:auto,cover;padding:68px 0 62px}
+    .hero{background-image:linear-gradient(180deg,rgba(15,59,52,.94) 0%,rgba(15,59,52,.88) 60%,rgba(15,59,52,.65) 100%),url('hero-map.svg');background-position:center,center bottom;background-size:auto,cover;padding:68px 0 62px}
     .hero h1{font-size:34px}
   }
 
   /* ===== Yellow / white / gray theme ===== */
-  .hero{background-color:#f5b400;background-image:linear-gradient(100deg,#f5b400 0%,#f5b400 42%,rgba(245,180,0,.94) 50%,rgba(245,180,0,.55) 63%,rgba(255,255,255,0) 74%),url('hero-arenda.jpg');background-position:center,right center;background-size:auto,auto 100%;background-repeat:no-repeat;padding:94px 0 84px}
+  .hero{background-color:#f5b400;background-image:linear-gradient(100deg,#f5b400 0%,#f5b400 42%,rgba(245,180,0,.94) 50%,rgba(245,180,0,.55) 63%,rgba(255,255,255,0) 74%),url('hero-map.svg');background-position:center,right center;background-size:auto,auto 100%;background-repeat:no-repeat;padding:94px 0 84px}
   .hero h1{color:#fff;text-shadow:0 2px 12px rgba(80,50,0,.18)}
   .hero p{color:#fff}
   .hero .eyebrow{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.14)}
@@ -182,8 +182,16 @@
   footer{color:#6b6b6b;background:#fff}
   .nav .phone{color:#2b2b2b}
   @media(max-width:760px){
-    .hero{background-image:linear-gradient(180deg,rgba(245,180,0,.96) 0%,rgba(245,180,0,.9) 58%,rgba(245,180,0,.55) 100%),url('hero-arenda.jpg');background-position:center,center bottom;background-size:auto,cover;padding:70px 0 62px}
+    .hero{background-image:linear-gradient(180deg,rgba(245,180,0,.96) 0%,rgba(245,180,0,.9) 58%,rgba(245,180,0,.55) 100%),url('hero-map.svg');background-position:center,center bottom;background-size:auto,cover;padding:70px 0 62px}
   }
+
+  .cta-side{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+  .cta-map{width:230px;max-width:38vw;filter:drop-shadow(0 10px 18px rgba(80,50,0,.18))}
+  .cta-map img{display:block;width:100%;height:auto}
+  @media(max-width:700px){.cta-map{width:170px}.cta-side{gap:10px}}
+
+  .hero #callBtn{background:#2f9e44;border-color:#2f9e44;color:#fff}
+  #m-call{background:#2f9e44;border-color:#2f9e44;color:#fff}
 </style>
 </head>
 <body>
@@ -280,7 +288,10 @@
         <h2>Нужно помещение под ваш бизнес?</h2>
         <p>Напишите в чат на сайте или позвоните: <a id="ctaPhone" href="tel:+79059694242">8 905 969-42-42</a></p>
       </div>
-      <a class="btn btn-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
+      <div class="cta-side">
+        <div class="cta-map"><img src="hero-map.svg" alt="Карта Беловского района"></div>
+        <a class="btn btn-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
+      </div>
     </div>
   </div>
 </section>
