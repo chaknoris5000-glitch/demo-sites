@@ -3,130 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>АРЕНДА — квартиры и апартаменты</title>
-<meta name="description" content="АРЕНДА: подбор квартир и апартаментов на длительный срок. Поможем выбрать, проверить документы и заселиться. Телефон 8 905 969-42-42.">
+<title>АРЕНДА — коммерческая недвижимость в Беловском районе</title>
+<meta name="description" content="АРЕНДА: офисы, торговые и складские помещения в Белове и Беловском районе. Подбор, показ, помощь с договором. Телефон 8 905 969-42-42.">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#16211b;background:#f5f8f6;line-height:1.55}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#17231c;background:#f4f7f5;line-height:1.55}
   a{color:inherit}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  header{background:#fff;border-bottom:1px solid #e3ebe5;position:sticky;top:0;z-index:10}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-  .logo{font-weight:800;font-size:22px;letter-spacing:.5px;color:#1f3d2f}
-  .logo span{color:#5fa777}
-  .nav a{text-decoration:none;font-size:14px;color:#43544a}
-  .nav .phone{font-weight:700;white-space:nowrap}
-  .hero{background:radial-gradient(120% 100% at 70% 0%,#3e7a5b 0%,#1f3d2f 55%,#142a20 100%);color:#fff;padding:78px 0 84px}
-  .hero h1{font-size:42px;line-height:1.15;margin:0 0 18px;max-width:760px}
-  .hero p{font-size:18px;max-width:620px;margin:0 0 30px;color:#d5e5da}
-  .btn{display:inline-block;border:0;border-radius:14px;padding:15px 24px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
-  .btn-main{background:#7ee2a2;color:#0e2218}
-  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
-  .hero .btn{margin-right:10px}
-  section{padding:66px 0}
-  h2{font-size:30px;margin:0 0 8px}
-  .sub{color:#5d6d63;margin:0 0 28px}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{background:#fff;border:1px solid #e3ebe5;border-radius:18px;padding:24px}
-  .card .ico{font-size:30px;margin-bottom:10px}
-  .card h3{margin:0 0 8px;font-size:19px}
-  .card p{margin:0;color:#5d6d63;font-size:14px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #dfe9e2}
+  .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .logo{font-weight:900;font-size:22px;letter-spacing:.4px;color:#183c2d}
+  .logo span{color:#58a982}
+  .navlinks{display:flex;gap:20px;font-size:14px;color:#43554a}
+  .navlinks a{text-decoration:none}
+  .nav .phone{font-weight:800;white-space:nowrap;text-decoration:none}
+  .hero{background:radial-gradient(120% 100% at 74% 0%,#3b785b 0%,#1c3b2d 55%,#10261c 100%);color:#fff;padding:72px 0 66px}
+  .hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9e2c8;border:1px solid rgba(185,226,200,.4);border-radius:999px;padding:6px 12px;margin-bottom:18px}
+  .hero h1{font-size:44px;line-height:1.12;margin:0 0 16px;max-width:820px}
+  .hero p{font-size:18px;color:#d5e5da;max-width:650px;margin:0 0 28px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;border:0;border-radius:14px;padding:14px 22px;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none}
+  .btn-main{background:#86e2a8;color:#0d2117}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:13px;color:#c7dccd}
+  .hero-meta b{display:block;color:#fff;font-size:17px}
+  section{padding:64px 0}
+  h2{font-size:31px;margin:0 0 8px;letter-spacing:-.02em}
+  .sub{color:#5d6d63;margin:0 0 26px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .filters button{border:1px solid #d8e4dc;background:#fff;color:#304237;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .filters button.on{background:#1f3d2f;color:#fff;border-color:#1f3d2f}
+  .search{width:100%;max-width:420px;border:1px solid #d8e4dc;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:20px;outline:none;background:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .prop{background:#fff;border:1px solid #e0eae3;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .prop:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(23,50,36,.12)}
+  .prop .img{height:190px;background:#e5eee8;position:relative}
+  .prop .img img{width:100%;height:100%;object-fit:cover;display:block}
+  .prop .badge{position:absolute;left:12px;top:12px;background:rgba(15,32,24,.82);color:#fff;font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px}
+  .prop .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .prop h3{margin:0;font-size:18px;line-height:1.25}
+  .prop .addr{font-size:13px;color:#68796e}
+  .prop .desc{font-size:13px;color:#5b6c62;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .prop .foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:end;gap:8px}
+  .prop .price{font-size:18px;font-weight:900;color:#183c2d}
+  .prop .area{font-size:12px;color:#68796e}
+  .empty{background:#fff;border:1px dashed #cbdcd0;border-radius:16px;padding:28px;color:#5d6d63}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .why .item{background:#fff;border:1px solid #e0eae3;border-radius:16px;padding:22px}
+  .why .ico{font-size:26px;margin-bottom:8px}
+  .why h3{margin:0 0 6px;font-size:17px}
+  .why p{margin:0;color:#5d6d63;font-size:14px}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .step{background:#fff;border-radius:16px;padding:20px;border:1px solid #e3ebe5}
-  .step b{display:block;color:#2f6b4d;font-size:13px;margin-bottom:5px}
-  .faq{max-width:820px}
-  details{background:#fff;border:1px solid #e3ebe5;border-radius:14px;padding:16px 18px;margin-bottom:10px}
-  summary{font-weight:700;cursor:pointer}
+  .step{background:#fff;border:1px solid #e0eae3;border-radius:16px;padding:20px}
+  .step b{display:block;color:#2f6b4d;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;font-size:11px}
+  details{background:#fff;border:1px solid #e0eae3;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:800;cursor:pointer}
   details p{color:#5d6d63;margin:10px 0 0;font-size:14px}
-  .contact{background:#1f3d2f;color:#fff;border-radius:24px;padding:36px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-  .contact h2{margin:0 0 6px}
-  .contact p{margin:0;color:#d5e5da}
-  .contact a{color:#fff}
-  footer{padding:26px 0 50px;color:#6b7b71;font-size:13px}
-  .note{background:#fff7e8;border:1px solid #f0dfbd;border-radius:14px;padding:14px 16px;color:#6b5521;font-size:14px;margin-top:22px}
-  @media(max-width:800px){
-    .hero h1{font-size:32px}
-    .cards,.steps{grid-template-columns:1fr}
-    .nav a:not(.phone){display:none}
+  .cta{background:#183c2d;color:#fff;border-radius:24px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .cta h2{margin:0 0 6px}
+  .cta p{margin:0;color:#cfe3d5}
+  .cta a{color:#fff}
+  footer{padding:24px 0 54px;color:#6c7d73;font-size:13px}
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(10,18,14,.72);display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:20px;max-width:860px;width:100%;overflow:hidden;position:relative}
+  .modal-close{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:rgba(10,20,14,.7);color:#fff;font-size:22px;cursor:pointer}
+  .gal{display:flex;overflow-x:auto;gap:8px;background:#f1f5f2}
+  .gal img{width:100%;height:360px;object-fit:cover;flex:0 0 100%}
+  .modal-body{padding:24px}
+  .modal-body h2{font-size:26px;margin-bottom:6px}
+  .m-meta{display:flex;flex-wrap:wrap;gap:16px;color:#5d6d63;font-size:14px;margin:10px 0 16px}
+  .modal-body p{color:#39493f}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  @media(max-width:900px){
+    .grid,.why{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:34px}
+  }
+  @media(max-width:640px){
+    .navlinks{display:none}
+    .grid,.why,.steps{grid-template-columns:1fr}
+    .hero h1{font-size:30px}
+    .gal img{height:240px}
   }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <div class="logo">АРЕНДА<span>.</span></div>
-    <a href="#objects">Объекты</a>
-    <a href="#how">Как работает</a>
-    <a href="#faq">Вопросы</a>
-    <a class="phone" href="tel:+79059694242">8 905 969-42-42</a>
+    <div class="logo" id="brand">АРЕНДА<span>.</span></div>
+    <nav class="navlinks">
+      <a href="#objects">Объекты</a>
+      <a href="#why">Почему мы</a>
+      <a href="#how">Как арендовать</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="phone" id="phone" href="tel:+79059694242">8 905 969-42-42</a>
   </div>
 </header>
 
 <div class="hero">
   <div class="wrap">
-    <h1>Аренда квартир и апартаментов без лишних хлопот</h1>
-    <p>Подберём вариант под ваш бюджет и срок, проверим документы и поможем с заселением. Отвечаем быстро — даже вечером и в выходные.</p>
-    <a class="btn btn-main" href="#objects">Подобрать вариант</a>
-    <a class="btn btn-ghost" href="tel:+79059694242">Позвонить</a>
+    <div class="eyebrow">Белово и Беловский район</div>
+    <h1 id="heroTitle">Коммерческая недвижимость в аренду</h1>
+    <p id="heroSub">Офисы, торговые и складские помещения в Белове и Беловском районе. Подберём объект под задачу, покажем вживую, поможем с договором.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="#objects">Смотреть объекты</a>
+      <a class="btn btn-ghost" id="callBtn" href="tel:+79059694242">Позвонить</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>Белово</b>центр и районы города</div>
+      <div><b>Инской · Бачатский · Грамотеино · Новый Городок</b>Беловский район</div>
+      <div><b>Офис · торговля · склад · производство</b>любые задачи</div>
+    </div>
   </div>
 </div>
 
 <section id="objects">
   <div class="wrap">
-    <h2>Что можно арендовать</h2>
-    <p class="sub">Актуальные варианты и стоимость подскажем по запросу — оставьте сообщение в чате.</p>
-    <div class="cards">
-      <div class="card">
-        <div class="ico">🏠</div>
-        <h3>Квартиры на длительный срок</h3>
-        <p>Студии, однушки и двухкомнатные квартиры. Поможем выбрать район и договориться о просмотре.</p>
-      </div>
-      <div class="card">
-        <div class="ico">🗝️</div>
-        <h3>Апартаменты на месяц</h3>
-        <p>Готовое жильё для командировки, переезда или ремонта. Заселение в согласованный день.</p>
-      </div>
-      <div class="card">
-        <div class="ico">🌿</div>
-        <h3>Дома и коттеджи</h3>
-        <p>Загородные варианты для семьи или компании. Уточним пожелания по участку и инфраструктуре.</p>
-      </div>
+    <h2>Актуальные объекты</h2>
+    <p class="sub">Нажмите на карточку, чтобы увидеть фото и описание. Наличие и условия уточняйте в чате.</p>
+    <div class="filters" id="filters">
+      <button class="on" data-type="all">Все объекты</button>
+      <button data-type="office">Офисы</button>
+      <button data-type="retail">Торговые</button>
+      <button data-type="warehouse">Склады</button>
+      <button data-type="production">Производство</button>
+    </div>
+    <input class="search" id="search" placeholder="Поиск: офис, склад, Белово, улица…">
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="why" style="background:#fff">
+  <div class="wrap">
+    <h2>Почему «АРЕНДА»</h2>
+    <p class="sub">Мы работаем только в Беловском районе — поэтому знаем здесь каждый объект.</p>
+    <div class="why">
+      <div class="item"><div class="ico">📍</div><h3>Только Беловский район</h3><p>Белово, Инской, Бачатский, Грамотеино, Новый Городок и другие населённые пункты района.</p></div>
+      <div class="item"><div class="ico">🔎</div><h3>Подберём под задачу</h3><p>Учитываем тип бизнеса, площадь, бюджет, срок аренды и требования к помещению.</p></div>
+      <div class="item"><div class="ico">📄</div><h3>Поможем с договором</h3><p>Покажем объект, поможем согласовать условия и проверить документы.</p></div>
     </div>
   </div>
 </section>
 
-<section id="how" style="background:#fff">
+<section id="how">
   <div class="wrap">
-    <h2>Как это работает</h2>
-    <p class="sub">Четыре простых шага — без лишней бумажной волокиты.</p>
+    <h2>Как арендовать</h2>
+    <p class="sub">Четыре шага — от заявки до ключей.</p>
     <div class="steps">
       <div class="step"><b>Шаг 1</b>Оставляете заявку в чате или по телефону</div>
-      <div class="step"><b>Шаг 2</b>Уточняем бюджет, срок и пожелания</div>
-      <div class="step"><b>Шаг 3</b>Показываем подходящие варианты</div>
-      <div class="step"><b>Шаг 4</b>Проверяем документы и помогаем с заселением</div>
+      <div class="step"><b>Шаг 2</b>Уточняем задачу, площадь и бюджет</div>
+      <div class="step"><b>Шаг 3</b>Показываем подходящие объекты</div>
+      <div class="step"><b>Шаг 4</b>Согласуем условия и договор</div>
     </div>
-    <div class="note">Не нашли подходящий вариант? Напишите в чат — сообщим, когда появится что-то похожее.</div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
     <h2>Частые вопросы</h2>
-    <p class="sub">Если ответа нет — просто напишите в чат, администратор ответит лично.</p>
-    <div class="faq">
-      <details><summary>Можно ли арендовать на короткий срок?</summary><p>Да, рассматриваем варианты от месяца. Точный срок и условия зависят от объекта — уточните в чате.</p></details>
-      <details><summary>Помогаете ли с документами?</summary><p>Расскажем, какие документы нужны, и проверяем их до подписания договора.</p></details>
-      <details><summary>Как быстро вы отвечаете?</summary><p>В рабочее время — обычно в течение нескольких минут. Сообщения из чата сохраняются, чтобы ничего не потерялось.</p></details>
-    </div>
+    <p class="sub">Если ответа нет — напишите в чат, администратор ответит лично.</p>
+    <details><summary>Работаете только в Белове?</summary><p>Не только. Мы работаем по всему Беловскому району: Белово, Инской, Бачатский, Грамотеино, Новый Городок и другие населённые пункты.</p></details>
+    <details><summary>Какие помещения можно арендовать?</summary><p>Офисы, торговые помещения, склады, производственные и помещения свободного назначения. Актуальные объекты — в разделе выше.</p></details>
+    <details><summary>Можно ли арендовать на короткий срок?</summary><p>Срок зависит от объекта. Напишите, на какой срок нужно помещение — уточним варианты.</p></details>
+    <details><summary>Помогаете с документами?</summary><p>Да, поможем с согласованием условий, договором и приёмкой помещения.</p></details>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="contact">
+    <div class="cta">
       <div>
-        <h2>Нужна помощь с подбором?</h2>
-        <p>Напишите в чат на сайте или позвоните: <a href="tel:+79059694242">8 905 969-42-42</a></p>
+        <h2>Нужен объект под ваш бизнес?</h2>
+        <p>Напишите в чат на сайте или позвоните: <a id="ctaPhone" href="tel:+79059694242">8 905 969-42-42</a></p>
       </div>
       <a class="btn btn-main" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">Написать в Telegram</a>
     </div>
@@ -134,9 +185,92 @@
 </section>
 
 <footer>
-  <div class="wrap">© 2026 АРЕНДА · Телефон 8 905 969-42-42</div>
+  <div class="wrap">© 2026 АРЕНДА · Коммерческая недвижимость в Беловском районе · 8 905 969-42-42</div>
 </footer>
 
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">×</button>
+    <div class="gal" id="gal"></div>
+    <div class="modal-body">
+      <h2 id="m-title"></h2>
+      <div class="m-meta" id="m-meta"></div>
+      <p id="m-desc"></p>
+      <div class="modal-actions">
+        <a class="btn btn-main" id="m-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn-ghost" id="m-call" href="tel:+79059694242">Позвонить</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'https://80-240-21-251.sslip.io/api/site/arenda/data';
+const TYPE_NAMES = { office: 'Офис', retail: 'Торговое помещение', warehouse: 'Склад', production: 'Производство', other: 'Помещение' };
+let listings = [];
+let activeType = 'all';
+let query = '';
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function money(n){const v=Number(n)||0;if(!v)return 'Цена по запросу';return v.toLocaleString('ru-RU')+' ₽/мес';}
+function applySettings(s){
+  s = s || {};
+  if (s.brand) document.getElementById('brand').innerHTML = esc(s.brand) + '<span>.</span>';
+  if (s.title) document.getElementById('heroTitle').textContent = s.title;
+  if (s.subtitle) document.getElementById('heroSub').textContent = s.subtitle;
+  if (s.phone) {
+    const clean = String(s.phone).replace(/[^\d+]/g, '');
+    document.querySelectorAll('#phone,#callBtn,#ctaPhone,#m-call').forEach(function(el){ el.href = 'tel:' + clean; if (el.id === 'phone' || el.id === 'ctaPhone') el.textContent = s.phone; });
+  }
+}
+function render(){
+  const el = document.getElementById('grid');
+  const q = query.toLowerCase().trim();
+  const list = listings.filter(function(it){
+    if (activeType !== 'all' && it.type !== activeType) return false;
+    if (!q) return true;
+    return [it.title, it.address, it.description, TYPE_NAMES[it.type] || ''].join(' ').toLowerCase().includes(q);
+  });
+  if (!list.length) { el.innerHTML = '<div class="empty">Подходящих объектов пока нет. Напишите в чат — подберём вариант и сообщим, когда появится новое помещение.</div>'; return; }
+  el.innerHTML = list.map(function(it){
+    const img = (it.photos && it.photos[0]) ? it.photos[0] : '';
+    return '<article class="prop" data-id="' + esc(it.id) + '">' +
+      '<div class="img">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.title || '') + '">' : '') + '<span class="badge">' + esc(TYPE_NAMES[it.type] || 'Объект') + '</span></div>' +
+      '<div class="body"><h3>' + esc(it.title || 'Объект') + '</h3>' +
+      '<div class="addr">' + esc(it.address || 'Беловский район') + '</div>' +
+      '<div class="desc">' + esc(it.description || '') + '</div>' +
+      '<div class="foot"><div><div class="price">' + esc(money(it.price)) + '</div><div class="area">' + (it.area ? esc(it.area) + ' м²' : '') + '</div></div><span style="color:#2f6b4d;font-weight:800">→</span></div></div></article>';
+  }).join('');
+  el.querySelectorAll('.prop').forEach(function(card){ card.onclick = function(){ openModal(card.dataset.id); }; });
+}
+function openModal(id){
+  const it = listings.find(function(x){return String(x.id) === String(id);});
+  if (!it) return;
+  const photos = (it.photos && it.photos.length) ? it.photos : [];
+  document.getElementById('gal').innerHTML = photos.length ? photos.map(function(u){return '<img src="' + esc(u) + '" alt="' + esc(it.title || '') + '">';}).join('') : '<div style="width:100%;height:280px;display:flex;align-items:center;justify-content:center;color:#68796e;background:#eef4f0">Фото пока нет</div>';
+  document.getElementById('m-title').textContent = it.title || 'Объект';
+  document.getElementById('m-meta').innerHTML = '<span>' + esc(TYPE_NAMES[it.type] || '') + '</span>' + (it.area ? '<span>' + esc(it.area) + ' м²</span>' : '') + '<span>' + esc(it.address || 'Беловский район') + '</span>';
+  document.getElementById('m-desc').textContent = it.description || 'Описание уточняйте в чате.';
+  document.getElementById('modal').classList.add('open');
+}
+document.getElementById('modalClose').onclick = function(){ document.getElementById('modal').classList.remove('open'); };
+document.getElementById('modal').addEventListener('click', function(e){ if (e.target.id === 'modal') document.getElementById('modal').classList.remove('open'); });
+document.getElementById('filters').querySelectorAll('button').forEach(function(b){
+  b.onclick = function(){
+    document.getElementById('filters').querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); activeType = b.dataset.type; render();
+  };
+});
+document.getElementById('search').addEventListener('input', function(e){ query = e.target.value || ''; render(); });
+
+fetch(API).then(function(r){ return r.json(); }).then(function(j){
+  applySettings(j.settings || {});
+  listings = Array.isArray(j.items) ? j.items : [];
+  render();
+}).catch(function(){
+  document.getElementById('grid').innerHTML = '<div class="empty">Не удалось загрузить объекты. Напишите в чат — подберём вариант.</div>';
+});
+</script>
 <script src="https://80-240-21-251.sslip.io/widget.js?client=arenda" data-client="arenda" data-bot="IP_Grudanov_bot" data-title="АРЕНДА — онлайн-администратор"></script>
 </body>
 </html>
