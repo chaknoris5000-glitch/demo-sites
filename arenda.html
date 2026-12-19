@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (new URLSearchParams(location.search).get('mini') === '1') document.documentElement.classList.add('mini');</script>
 <link rel="icon" type="image/png" sizes="256x256" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <title>АРЕНДА42 — аренда коммерческой недвижимости в Беловском районе</title>
@@ -196,6 +197,8 @@
   #m-call{background:#2f9e44;border-color:#2f9e44;color:#fff}
 
   .cta .btn-tg{color:#fff}
+
+  html.mini .tg-only, html.mini a[href*="t.me"]{display:none !important}
 </style>
 </head>
 <body>
@@ -210,7 +213,7 @@
     </nav>
     <div class="head-contact">
       <div class="hc-row"><span class="hc-label">Телефон</span><a id="phone" href="tel:+79059694242">8 905 969-42-42</a></div>
-      <div class="hc-row"><span class="hc-label">Телеграм</span><a class="hc-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">Написать в Telegram</a></div>
+      <div class="hc-row tg-only"><span class="hc-label">Телеграм</span><a class="hc-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">Написать в Telegram</a></div>
       <div class="hc-owner">Собственник ИП Груданов</div>
     </div>
   </div>
@@ -224,7 +227,7 @@
     <div class="hero-actions">
       <a class="btn btn-main" href="#objects">Смотреть объекты</a>
       <a class="btn btn-ghost" id="callBtn" href="tel:+79059694242">Позвонить</a>
-      <a class="btn btn-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
+      <a class="btn btn-tg tg-only" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
     </div>
     <div class="hero-meta">
       <div><b>Бабанаково · пос. 8 Марта · Грамотеино · Новый Городок</b></div>
@@ -294,7 +297,7 @@
       </div>
       <div class="cta-side">
         <div class="cta-map"><img src="hero-map.svg" alt="Карта Беловского района"></div>
-        <a class="btn btn-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
+        <a class="btn btn-tg tg-only" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
       </div>
     </div>
   </div>
@@ -307,7 +310,7 @@
       ИП Груднов Вячеслав Владимирович<br>
       ИНН: 420200247601 · ОГРНИП: 304420233800053<br>
       Адрес: Кемеровская область — Кузбасс, г. Белово, ул. 1-я Боевая, д. 42, кв. 10<br>
-      E-mail: <a href="mailto:klassik-v@mail.ru">klassik-v@mail.ru</a> · Телефон: <a href="tel:+79059694242">8 905 969-42-42</a> · Telegram: <a href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">@IP_Grudanov_bot</a>
+      E-mail: <a href="mailto:klassik-v@mail.ru">klassik-v@mail.ru</a> · Телефон: <a href="tel:+79059694242">8 905 969-42-42</a><span class="tg-only"> · Telegram: <a href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">@IP_Grudanov_bot</a></span>
     </div>
     <div>© 2026 АРЕНДА42 · Собственные коммерческие помещения в Беловском районе</div>
   </div>
@@ -322,7 +325,7 @@
       <div class="m-meta" id="m-meta"></div>
       <p id="m-desc"></p>
       <div class="modal-actions">
-        <a class="btn btn-main" id="m-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
+        <a class="btn btn-main tg-only" id="m-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
         <a class="btn btn-ghost" id="m-call" href="tel:+79059694242">Позвонить</a>
       </div>
     </div>
@@ -396,6 +399,21 @@ fetch(API).then(function(r){ return r.json(); }).then(function(j){
   document.getElementById('grid').innerHTML = '<div class="empty">Не удалось загрузить объекты. Напишите в чат — подберём вариант.</div>';
 });
 </script>
-<script src="https://80-240-21-251.sslip.io/widget.js?client=arenda" data-client="arenda" data-bot="IP_Grudanov_bot" data-title="АРЕНДА42" data-greeting="Здравствуйте! Я помощник АРЕНДА42. Помогу подобрать помещение — напишите, что нужно." data-suggestions="Офис|Склад|Торговое|Цена" data-auto-open="1" data-theme="yellow" data-nudges="Вы уже определились с помещением?|Помочь подобрать офис или склад?|Остались вопросы по аренде? Напишите — отвечу.|Нужно помещение в Бабанаково или пос. 8 Марта?|Подсказать по цене и площади?"></script>
+<script>
+(function () {
+  if (new URLSearchParams(location.search).get('mini') === '1') return;
+  var s = document.createElement('script');
+  s.src = 'https://80-240-21-251.sslip.io/widget.js?client=arenda';
+  s.dataset.client = 'arenda';
+  s.dataset.bot = 'IP_Grudanov_bot';
+  s.dataset.title = 'АРЕНДА42';
+  s.dataset.greeting = 'Здравствуйте! Я помощник АРЕНДА42. Помогу подобрать помещение — напишите, что нужно.';
+  s.dataset.suggestions = 'Офис|Склад|Торговое|Цена';
+  s.dataset.autoOpen = '1';
+  s.dataset.theme = 'yellow';
+  s.dataset.nudges = 'Вы уже определились с помещением?|Помочь подобрать офис или склад?|Остались вопросы по аренде? Напишите — отвечу.|Нужно помещение в Бабанаково или пос. 8 Марта?|Подсказать по цене и площади?';
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
