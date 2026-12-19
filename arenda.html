@@ -8,7 +8,8 @@
 try {
   var tgO = window.Telegram && window.Telegram.WebApp;
   var tgU = tgO && tgO.initDataUnsafe && tgO.initDataUnsafe.user && tgO.initDataUnsafe.user.id;
-  if (tgO && tgO.initData && (tgU === 5321059238 || tgU === 5818548555)) {
+  var siteView = new URLSearchParams(location.search).get('siteview') === '1';
+  if (!siteView && tgO && tgO.initData && (tgU === 5321059238 || tgU === 5818548555)) {
     location.replace('https://80-240-21-251.sslip.io/hub?client=arenda&tg_uid=' + encodeURIComponent(tgU) + '&tg_init_data=' + encodeURIComponent(tgO.initData) + (location.hash || ''));
   }
 } catch (e) {}
