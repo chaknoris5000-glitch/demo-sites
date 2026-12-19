@@ -12,11 +12,12 @@
   (function () {
     var target = 'arenda.html?mini=1';
     var suffix = location.hash || '';
+    var initData = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) || '';
     try {
       var user = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
       var uid = user && user.id;
       if (uid === 5321059238 || uid === 5818548555) {
-        target = 'https://80-240-21-251.sslip.io/hub?client=arenda';
+        target = 'https://80-240-21-251.sslip.io/hub?client=arenda&tg_uid=' + encodeURIComponent(uid) + '&tg_init_data=' + encodeURIComponent(initData);
       }
     } catch (e) {}
     location.replace(target + suffix);
