@@ -11,6 +11,7 @@
   <script>
   (function () {
     var target = 'arenda.html?mini=1';
+    var suffix = location.hash || '';
     try {
       var user = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
       var uid = user && user.id;
@@ -18,7 +19,7 @@
         target = 'https://80-240-21-251.sslip.io/hub?client=arenda';
       }
     } catch (e) {}
-    location.replace(target);
+    location.replace(target + suffix);
   })();
   </script>
 </body>
