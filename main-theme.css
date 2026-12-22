@@ -1,3 +1,31 @@
+*{box-sizing:border-box}
+body{margin:0;line-height:1.55}
+a{color:inherit}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 40px}
+.topbar-logo{font-size:24px;font-weight:800;flex-shrink:0}
+.topbar-subtitle{font-size:13px;flex:1;text-align:center}
+.topbar-phone{font-size:15px;flex-shrink:0}
+.hero{padding:64px 20px 24px;text-align:center}
+.hero h1{font-size:46px;margin:0 0 18px}
+.hero .desc{max-width:760px;margin:0 auto;font-size:17px;line-height:1.6}
+.section{max-width:1080px;margin:50px auto;padding:0 20px}
+.section h2{font-size:30px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{padding:22px;border-radius:18px}
+.card h3{margin:0 0 10px;font-size:19px}
+.card p{margin:0;font-size:14px;line-height:1.5}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.feature{padding:20px;border-radius:18px;text-align:center}
+.price-table{border-radius:18px;overflow:hidden}
+.price-row{display:flex;justify-content:space-between;padding:14px 20px;font-size:15px}
+.faq{border-radius:18px;padding:10px 20px}
+.faq-item{padding:16px 0}
+.faq-item h4{margin:0 0 8px;font-size:16px}
+.faq-item p{margin:0;font-size:14px;line-height:1.5}
+.contacts{padding:40px 20px;text-align:center}
+.contacts h2{margin:0 0 20px}
+.contacts .line{margin:8px 0;font-size:15px}
+@media(max-width:640px){.topbar{padding:14px 18px;gap:10px}.topbar-logo{font-size:20px}.topbar-subtitle{display:none}.topbar-phone{font-size:13px}.hero{padding-top:38px}.hero h1{font-size:32px}.section h2{font-size:25px}}
 :root{color-scheme:dark}
 html{background:#07031a}
 body{
