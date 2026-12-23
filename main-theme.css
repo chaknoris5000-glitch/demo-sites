@@ -97,3 +97,65 @@ body{
 }
 .btn:hover{filter:brightness(1.08)}
 .btn-ghost{background:rgba(255,255,255,.08) !important;border:1px solid rgba(160,140,255,.35) !important;box-shadow:none !important}
+
+/* Card-color themes for demo businesses */
+body.theme-pink{background:linear-gradient(180deg,#fdf2f8 0%,#fff1f5 100%) !important;color:#3b1b2b !important}
+body.theme-pink .topbar{background:rgba(255,255,255,.93) !important;border-bottom-color:rgba(219,39,119,.2) !important;color:#3b1b2b !important}
+body.theme-pink .topbar-logo,body.theme-pink .topbar-phone{color:#be185d !important}
+body.theme-pink .topbar-subtitle{color:#9d5b78 !important}
+body.theme-pink .hero h1,body.theme-pink .section h2{color:#3b1b2b !important}
+body.theme-pink .hero .desc{color:#7a4b60 !important}
+body.theme-pink .hero img{border-color:rgba(219,39,119,.22) !important;box-shadow:0 24px 70px rgba(219,39,119,.16) !important}
+body.theme-pink .card,body.theme-pink .price-table,body.theme-pink .faq,body.theme-pink .feature{background:#fff !important;border-color:rgba(219,39,119,.18) !important;box-shadow:0 18px 46px rgba(219,39,119,.08) !important;border-radius:26px !important}
+body.theme-pink .card h3,body.theme-pink .feature h4,body.theme-pink .faq-item h4,body.theme-pink .price-row .value{color:#be185d !important}
+body.theme-pink .card p,body.theme-pink .feature p,body.theme-pink .faq-item p,body.theme-pink .price-row .name{color:#7a4b60 !important}
+body.theme-pink .price-row{border-bottom-color:rgba(219,39,119,.12) !important}
+body.theme-pink .contacts{background:#3b1b2b !important;color:#f5dbe6 !important}
+body.theme-pink .contacts h2,body.theme-pink .contacts .line strong{color:#fff !important}
+body.theme-pink .contacts .line{color:#e7bfd1 !important}
+
+body.theme-dental{background:linear-gradient(180deg,#ecfeff 0%,#f0f9ff 100%) !important;color:#0f2d3d !important}
+body.theme-dental .topbar{background:rgba(255,255,255,.93) !important;border-bottom-color:rgba(14,165,233,.2) !important;color:#0f2d3d !important}
+body.theme-dental .topbar-logo,body.theme-dental .topbar-phone{color:#0369a1 !important}
+body.theme-dental .topbar-subtitle{color:#5b7f8f !important}
+body.theme-dental .hero h1,body.theme-dental .section h2{color:#0f2d3d !important}
+body.theme-dental .hero .desc{color:#527482 !important}
+body.theme-dental .hero img{border-color:rgba(14,165,233,.22) !important;box-shadow:0 24px 70px rgba(14,165,233,.14) !important}
+body.theme-dental .card,body.theme-dental .price-table,body.theme-dental .faq,body.theme-dental .feature{background:#fff !important;border-color:rgba(14,165,233,.18) !important;box-shadow:0 18px 46px rgba(14,165,233,.07) !important;border-radius:14px !important}
+body.theme-dental .card h3,body.theme-dental .feature h4,body.theme-dental .faq-item h4,body.theme-dental .price-row .value{color:#0369a1 !important}
+body.theme-dental .card p,body.theme-dental .feature p,body.theme-dental .faq-item p,body.theme-dental .price-row .name{color:#527482 !important}
+body.theme-dental .price-row{border-bottom-color:rgba(14,165,233,.12) !important}
+body.theme-dental .contacts{background:#0b2a3a !important;color:#d9eef5 !important}
+body.theme-dental .contacts h2,body.theme-dental .contacts .line strong{color:#fff !important}
+body.theme-dental .contacts .line{color:#b9d8e3 !important}
+
+body.theme-orange{background:linear-gradient(180deg,#fff7ed 0%,#fef9f3 100%) !important;color:#3b2414 !important}
+body.theme-orange .topbar{background:rgba(255,250,243,.95) !important;border-bottom-color:rgba(217,119,6,.2) !important;color:#3b2414 !important}
+body.theme-orange .topbar-logo,body.theme-orange .topbar-phone{color:#b45309 !important}
+body.theme-orange .topbar-subtitle{color:#9a6b3f !important}
+body.theme-orange .hero h1,body.theme-orange .section h2{color:#3b2414 !important}
+body.theme-orange .hero .desc{color:#805b3e !important}
+body.theme-orange .hero img{border-color:rgba(217,119,6,.22) !important;box-shadow:0 24px 70px rgba(217,119,6,.14) !important}
+body.theme-orange .card,body.theme-orange .price-table,body.theme-orange .faq,body.theme-orange .feature{background:#fffdf9 !important;border-color:rgba(217,119,6,.2) !important;box-shadow:0 18px 46px rgba(217,119,6,.07) !important;border-radius:12px !important}
+body.theme-orange .card h3,body.theme-orange .feature h4,body.theme-orange .faq-item h4,body.theme-orange .price-row .value{color:#b45309 !important}
+body.theme-orange .card p,body.theme-orange .feature p,body.theme-orange .faq-item p,body.theme-orange .price-row .name{color:#805b3e !important}
+body.theme-orange .price-row{border-bottom-color:rgba(217,119,6,.13) !important}
+body.theme-orange .contacts{background:#2b1a0a !important;color:#f2dfca !important}
+body.theme-orange .contacts h2,body.theme-orange .contacts .line strong{color:#fff !important}
+body.theme-orange .contacts .line{color:#e2c5a4 !important}
+
+body.theme-service{background:linear-gradient(180deg,#f4f4f5 0%,#e4e4e7 100%) !important;color:#18181b !important}
+body.theme-service .topbar{background:rgba(255,255,255,.94) !important;border-bottom-color:rgba(63,63,70,.22) !important;color:#18181b !important}
+body.theme-service .topbar-logo,body.theme-service .topbar-phone{color:#18181b !important}
+body.theme-service .topbar-subtitle{color:#52525b !important}
+body.theme-service .hero h1,body.theme-service .section h2{color:#18181b !important}
+body.theme-service .hero .desc{color:#52525b !important}
+body.theme-service .hero img{border-color:rgba(63,63,70,.22) !important;box-shadow:0 24px 70px rgba(63,63,70,.14) !important;filter:grayscale(.12)}
+body.theme-service .card,body.theme-service .price-table,body.theme-service .faq,body.theme-service .feature{background:#fff !important;border-color:rgba(63,63,70,.18) !important;box-shadow:0 18px 46px rgba(0,0,0,.06) !important;border-radius:8px !important}
+body.theme-service .card h3,body.theme-service .feature h4,body.theme-service .faq-item h4,body.theme-service .price-row .value{color:#b91c1c !important}
+body.theme-service .card p,body.theme-service .feature p,body.theme-service .faq-item p,body.theme-service .price-row .name{color:#52525b !important}
+body.theme-service .price-row{border-bottom-color:rgba(63,63,70,.12) !important}
+body.theme-service .contacts{background:#18181b !important;color:#e4e4e7 !important}
+body.theme-service .contacts h2,body.theme-service .contacts .line strong{color:#fff !important}
+body.theme-service .contacts .line{color:#d4d4d8 !important}
+body.theme-service .section h2{text-transform:uppercase;letter-spacing:1px;font-size:25px}
