@@ -448,13 +448,29 @@ async function pushShop(){
     await fetch(BASE + '/api/buyer/lists', { method:'POST', headers:{'Content-Type':'application/json','x-buyer-token':SITE_TOKEN}, body: JSON.stringify({ client_id: CLIENT, favorites: FAV, cart: CART }) });
   } catch(e) {}
 }
-function toggleFav(id){
+async function pullShop(){
+  if (!SITE_TOKEN) return false;
+  try {
+    const r = await fetch(BASE + '/api/buyer/lists?client_id=' + encodeURIComponent(CLIENT), { headers: { 'x-buyer-token': SITE_TOKEN } });
+    const j = await r.json();
+    if (!r.ok || !j || !j.ok) return false;
+    FAV = Array.isArray(j.favorites) ? j.favorites.map(String) : [];
+    CART = Array.isArray(j.cart) ? j.cart.map(String) : [];
+    saveShop(); updateShopCounts();
+    if (document.getElementById('accountModal').classList.contains('open')) renderAccountData();
+    if (document.getElementById('listModal').classList.contains('open')) renderShopList();
+    return true;
+  } catch(e) { return false; }
+}
+async function toggleFav(id){
+  await pullShop();
   const i = FAV.indexOf(id); if (i >= 0) FAV.splice(i, 1); else FAV.push(id);
   saveShop(); updateShopCounts(); pushShop();
   if (document.getElementById('accountModal').classList.contains('open')) renderAccountData();
   if (document.getElementById('listModal').classList.contains('open')) renderShopList();
 }
-function toggleCart(id){
+async function toggleCart(id){
+  await pullShop();
   const i = CART.indexOf(id); if (i >= 0) CART.splice(i, 1); else CART.push(id);
   saveShop(); updateShopCounts(); pushShop();
   if (document.getElementById('accountModal').classList.contains('open')) renderAccountData();
@@ -600,10 +616,9 @@ async function loadSiteAccount(silent){
     SITE_ME = j;
     const sf = Array.isArray(j.favorites) ? j.favorites : [];
     const sc = Array.isArray(j.cart) ? j.cart : [];
-    FAV = Array.from(new Set(FAV.concat(sf)));
-    CART = Array.from(new Set(CART.concat(sc)));
+    FAV = sf.map(String);
+    CART = sc.map(String);
     saveShop(); updateShopCounts();
-    if (FAV.length || CART.length) pushShop();
     renderAccountData();
     document.getElementById('accountLogin').style.display = 'none';
     document.getElementById('accountData').style.display = 'block';
@@ -657,6 +672,9 @@ fetch(API).then(function(r){ return r.json(); }).then(function(j){
   s.dataset.nudges = 'Вы уже определились с помещением?|Помочь подобрать офис или склад?|Остались вопросы по аренде? Напишите — отвечу.|Нужно помещение в Бабанаково или пос. 8 Марта?|Подсказать по цене и площади?';
   document.body.appendChild(s);
 })();
+
+setInterval(function(){ if (!document.hidden && SITE_TOKEN) pullShop(); }, 2500);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden && SITE_TOKEN) pullShop(); });
 </script>
 </body>
 </html>
