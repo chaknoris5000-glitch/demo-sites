@@ -385,6 +385,8 @@ try {
     <div id="accountLogin" class="login-box">
       <p>Войдите через Telegram, чтобы увидеть записи, обращения, избранное и корзину. После входа данные синхронизируются с каталогом в MiniApp.</p>
       <div class="widget" id="tgLoginBox"><script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-login="IP_Grudanov_bot" data-size="large" data-request-access="write" data-onauth="onTelegramAuth(user)"></script></div>
+      <p style="font-size:12px;color:#888">Если кнопка Telegram не появилась или домен не настроен — войдите по ссылке из бота.</p>
+      <button class="btn btn-main" onclick="startSiteTelegramLogin()">Получить ссылку в боте</button>
     </div>
     <div id="accountData" style="display:none"></div>
   </div>
@@ -544,7 +546,29 @@ function showShopList(kind){
   renderShopList(); m.classList.add('open');
 }
 function closeListModal(){ document.getElementById('listModal').classList.remove('open'); }
+function startSiteTelegramLogin(){
+  const session = 's' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  try { localStorage.setItem('arenda_buyer_login_session', session); } catch(e) {}
+  window.open('https://t.me/IP_Grudanov_bot?start=site_login_' + encodeURIComponent(session), '_blank');
+  alert('Откройте бота, нажмите кнопку «Открыть кабинет» — вернётесь на сайт уже в аккаунте.');
+}
+async function handleSiteLoginQuery(){
+  const params = new URLSearchParams(location.search);
+  const session = params.get('login');
+  if (!session) return;
+  try {
+    const r = await fetch(BASE + '/api/buyer/site-login?session=' + encodeURIComponent(session));
+    const j = await r.json();
+    if (!j || !j.ok || !j.token) throw new Error((j && j.error) || 'Не удалось войти');
+    SITE_TOKEN = j.token;
+    try { localStorage.setItem(shopKey('token'), SITE_TOKEN); } catch(e) {}
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch(e) {}
+    await loadSiteAccount(false);
+    openAccountModal();
+  } catch(e) { alert((e && e.message) || 'Не удалось войти'); }
+}
 function openAccountModal(){
+  handleSiteLoginQuery();
   document.getElementById('accountModal').classList.add('open');
   if (SITE_TOKEN) loadSiteAccount(false);
   else {
@@ -609,6 +633,7 @@ document.getElementById('filters').querySelectorAll('button').forEach(function(b
 });
 document.getElementById('search').addEventListener('input', function(e){ query = e.target.value || ''; render(); });
 bindModalGallery();
+handleSiteLoginQuery();
 loadShop();
 fetch(API).then(function(r){ return r.json(); }).then(function(j){
   applySettings(j.settings || {});
