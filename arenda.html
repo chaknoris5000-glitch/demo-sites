@@ -21,7 +21,7 @@ try {
 <link rel="icon" type="image/png" sizes="256x256" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <title>АРЕНДА42 — аренда коммерческой недвижимости в Беловском районе</title>
-<meta name="description" content="АРЕНДА42 — собственник коммерческих помещений в Бабанаково, пос. 8 Марта, Грамотеино и Новом Городке. Аренда напрямую, без комиссии. Телефон 8 905 969-42-42.">
+<meta name="description" content="АРЕНДА42 — собственник коммерческих помещений в Бабанаково, пос. 8 Марта, Грамотеино и Новом Городке. Аренда напрямую, без комиссии.">
 <style>
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -213,6 +213,40 @@ try {
   .cta .btn-tg{color:#fff}
 
   html.mini .tg-only, html.mini a[href*="t.me"]{display:none !important}
+
+.shop-tools{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.shop-tools button{border:1px solid #e6e0cf;background:#fff;color:#2b2b2b;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.shop-tools b{background:#f5b400;color:#2b2b2b;border-radius:999px;padding:1px 7px;margin-left:4px;font-size:11px}
+.prop .img.card-gallery{height:190px;overflow:hidden}
+.prop .card-gallery .gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:190px;scrollbar-width:none}
+.prop .card-gallery .gallery-track::-webkit-scrollbar{display:none}
+.prop .card-gallery .gallery-track img{flex:0 0 100%;width:100%;height:190px;object-fit:cover;scroll-snap-align:center;display:block}
+.prop .gallery-count{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.68);color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;z-index:2}
+.card-actions{display:flex;gap:8px;align-items:center;margin-top:6px}
+.card-actions .circle{border:1px solid #e6e0cf;background:#fff;border-radius:11px;min-width:38px;height:38px;padding:0 9px;font-size:16px;cursor:pointer;color:#2b2b2b}
+.card-actions .circle.on{background:#fff3d6;border-color:#e7b900}
+.card-actions .ask-link{margin-left:auto;color:#b37f00;font-weight:800;text-decoration:none;font-size:13px}
+.gal-wrap{position:relative;background:#f2f2f2}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#f2f2f2;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{width:100%;height:360px;object-fit:cover;flex:0 0 100%;scroll-snap-align:center}
+.gal-count{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.66);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.account-box{background:#fff;border-radius:20px;max-width:760px;width:100%;max-height:88vh;overflow:auto;position:relative;padding:20px}
+.account-box h2{font-size:24px;margin:6px 0 14px}
+.account-box h3{font-size:15px;margin:14px 0 8px}
+.account-box .info-card{border:1px solid #eee8d8;border-radius:14px;padding:13px;margin-bottom:10px}
+.account-box .info-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #f0eee8;font-size:13px}
+.account-box .info-row:last-child{border-bottom:0}
+.account-box .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.account-box .stat{border:1px solid #eee8d8;border-radius:14px;padding:11px}
+.account-box .stat b{display:block;font-size:18px}
+.account-box .stat span{font-size:12px;color:#7a7a7a}
+.account-box .record{padding:8px 0;border-bottom:1px solid #f0eee8;font-size:13px}
+.account-box .record:last-child{border-bottom:0}
+.login-box{padding:8px 0}
+.login-box p{font-size:13px;color:#6b6b6b}
+.login-box .widget{padding-top:10px}
+
 </style>
 </head>
 <body>
@@ -225,10 +259,10 @@ try {
       <a href="#how">Как арендовать</a>
       <a href="#faq">Вопросы</a>
     </nav>
-    <div class="head-contact">
-      <div class="hc-row"><span class="hc-label">Телефон</span><a id="phone" href="tel:+79059694242">8 905 969-42-42</a></div>
-      <div class="hc-row tg-only"><span class="hc-label">Телеграм</span><a class="hc-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">Написать в Telegram</a></div>
-      <div class="hc-owner">Собственник ИП Груданов</div>
+    <div class="shop-tools">
+      <button id="favBtn" onclick="showShopList('fav')">♡ Избранное <b id="favCount">0</b></button>
+      <button id="cartBtn" onclick="showShopList('cart')">🛒 Корзина <b id="cartCount">0</b></button>
+      <button id="accountBtn" onclick="openAccountModal()">Личный кабинет</button>
     </div>
   </div>
 </header>
@@ -240,8 +274,6 @@ try {
     <p id="heroSub">Сдаём в аренду собственные офисы, торговые и складские помещения в Беловском районе. Напрямую, без комиссии и посредников: покажем объект, обсудим условия и оформим договор.</p>
     <div class="hero-actions">
       <a class="btn btn-main" href="#objects">Смотреть объекты</a>
-      <a class="btn btn-ghost" id="callBtn" href="tel:+79059694242">Позвонить</a>
-      <a class="btn btn-tg tg-only" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
     </div>
     <div class="hero-meta">
       <div><b>Бабанаково · пос. 8 Марта · Грамотеино · Новый Городок</b></div>
@@ -307,11 +339,10 @@ try {
     <div class="cta">
       <div>
         <h2>Нужно помещение под ваш бизнес?</h2>
-        <p>Напишите в чат на сайте или позвоните: <a id="ctaPhone" href="tel:+79059694242">8 905 969-42-42</a></p>
+        <p>Откройте карточку объекта и нажмите «Задать вопрос» — бот подхватит выбранный объект и ответит в чате.</p>
       </div>
       <div class="cta-side">
         <div class="cta-map"><img src="hero-map.svg" alt="Карта Беловского района"></div>
-        <a class="btn btn-tg tg-only" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
       </div>
     </div>
   </div>
@@ -324,7 +355,7 @@ try {
       ИП Груданов Вячеслав Владимирович<br>
       ИНН: 420200247601 · ОГРНИП: 304420233800053<br>
       Адрес: Кемеровская область — Кузбасс, г. Белово, ул. 1-я Боевая, д. 42, кв. 10<br>
-      E-mail: <a href="mailto:klassik-v@mail.ru">klassik-v@mail.ru</a> · Телефон: <a href="tel:+79059694242">8 905 969-42-42</a><span class="tg-only"> · Telegram: <a href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">@IP_Grudanov_bot</a></span>
+      E-mail: <a href="mailto:klassik-v@mail.ru">klassik-v@mail.ru</a>
     </div>
     <div>© 2026 АРЕНДА42 · Собственные коммерческие помещения в Беловском районе</div>
   </div>
@@ -333,25 +364,53 @@ try {
 <div class="modal" id="modal">
   <div class="modal-box">
     <button class="modal-close" id="modalClose">×</button>
-    <div class="gal" id="gal"></div>
+    <div class="gal-wrap"><div class="gal" id="gal"></div><div class="gal-count" id="galCount"></div></div>
     <div class="modal-body">
       <h2 id="m-title"></h2>
       <div class="m-meta" id="m-meta"></div>
       <p id="m-desc"></p>
       <div class="modal-actions">
-        <a class="btn btn-main tg-only" id="m-tg" href="https://t.me/IP_Grudanov_bot" target="_blank" rel="noopener">✈ Написать в Telegram</a>
-        <a class="btn btn-ghost" id="m-call" href="tel:+79059694242">Позвонить</a>
+        <a class="btn btn-main" id="m-ask" href="https://t.me/IP_Grudanov_bot?start=ask_" target="_blank" rel="noopener">Задать вопрос</a>
+        <button class="btn btn-ghost" id="m-fav" onclick="toggleFav(currentId)">♡ Избранное</button>
+        <button class="btn btn-ghost" id="m-cart" onclick="toggleCart(currentId)">🛒 В корзину</button>
       </div>
     </div>
   </div>
 </div>
 
+<div class="modal" id="accountModal">
+  <div class="account-box">
+    <button class="modal-close" onclick="closeAccountModal()">×</button>
+    <h2>Личный кабинет</h2>
+    <div id="accountLogin" class="login-box">
+      <p>Войдите через Telegram, чтобы увидеть записи, обращения, избранное и корзину. После входа данные синхронизируются с каталогом в MiniApp.</p>
+      <div class="widget" id="tgLoginBox"><script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-login="IP_Grudanov_bot" data-size="large" data-request-access="write" data-onauth="onTelegramAuth(user)"></script></div>
+    </div>
+    <div id="accountData" style="display:none"></div>
+  </div>
+</div>
+
+<div class="modal" id="listModal">
+  <div class="account-box">
+    <button class="modal-close" onclick="closeListModal()">×</button>
+    <h2 id="listTitle">Список</h2>
+    <div id="listBody"></div>
+  </div>
+</div>
+
 <script>
-const API = 'https://80-240-21-251.sslip.io/api/site/arenda/data';
+const API = 'https://ai-admin-bot.ru/api/site/arenda/data';
+const BASE = 'https://ai-admin-bot.ru';
+const CLIENT = 'arenda';
 const TYPE_NAMES = { office: 'Офис', retail: 'Торговое помещение', warehouse: 'Склад', production: 'Производство', other: 'Помещение' };
 let listings = [];
 let activeType = 'all';
 let query = '';
+let currentId = '';
+let FAV = [];
+let CART = [];
+let SITE_TOKEN = '';
+let SITE_ME = null;
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function money(n){const v=Number(n)||0;if(!v)return 'Цена по запросу';return v.toLocaleString('ru-RU')+' ₽/мес';}
@@ -360,10 +419,64 @@ function applySettings(s){
   if (s.brand) document.getElementById('brand').innerHTML = esc(s.brand) + '<span>.</span>';
   if (s.title) document.getElementById('heroTitle').textContent = s.title;
   if (s.subtitle) document.getElementById('heroSub').textContent = s.subtitle;
-  if (s.phone) {
-    const clean = String(s.phone).replace(/[^\d+]/g, '');
-    document.querySelectorAll('#phone,#callBtn,#ctaPhone,#m-call').forEach(function(el){ el.href = 'tel:' + clean; if (el.id === 'phone' || el.id === 'ctaPhone') el.textContent = s.phone; });
-  }
+}
+function shopKey(k){ return 'arenda_buyer_' + k; }
+function loadShop(){
+  try { FAV = JSON.parse(localStorage.getItem(shopKey('fav')) || '[]'); } catch(e) { FAV = []; }
+  try { CART = JSON.parse(localStorage.getItem(shopKey('cart')) || '[]'); } catch(e) { CART = []; }
+  if (!Array.isArray(FAV)) FAV = [];
+  if (!Array.isArray(CART)) CART = [];
+  try { SITE_TOKEN = localStorage.getItem(shopKey('token')) || ''; } catch(e) { SITE_TOKEN = ''; }
+  updateShopCounts();
+  if (SITE_TOKEN) loadSiteAccount(true);
+}
+function saveShop(){
+  try { localStorage.setItem(shopKey('fav'), JSON.stringify(FAV)); localStorage.setItem(shopKey('cart'), JSON.stringify(CART)); } catch(e) {}
+}
+function updateShopCounts(){
+  const f = document.getElementById('favCount'); if (f) f.textContent = String(FAV.length);
+  const c = document.getElementById('cartCount'); if (c) c.textContent = String(CART.length);
+  document.querySelectorAll('[data-fav]').forEach(function(b){ const on = FAV.indexOf(b.getAttribute('data-fav')) >= 0; b.classList.toggle('on', on); b.textContent = on ? '♥' : '♡'; });
+  document.querySelectorAll('[data-cart]').forEach(function(b){ const on = CART.indexOf(b.getAttribute('data-cart')) >= 0; b.classList.toggle('on', on); b.textContent = on ? '🛒✓' : '🛒'; });
+  const mf = document.getElementById('m-fav'); if (mf && currentId) { const on = FAV.indexOf(currentId) >= 0; mf.textContent = on ? '♥ В избранном' : '♡ Избранное'; }
+  const mc = document.getElementById('m-cart'); if (mc && currentId) { const on = CART.indexOf(currentId) >= 0; mc.textContent = on ? '🛒 В корзине' : '🛒 В корзину'; }
+}
+async function pushShop(){
+  if (!SITE_TOKEN) return;
+  try {
+    await fetch(BASE + '/api/buyer/lists', { method:'POST', headers:{'Content-Type':'application/json','x-buyer-token':SITE_TOKEN}, body: JSON.stringify({ client_id: CLIENT, favorites: FAV, cart: CART }) });
+  } catch(e) {}
+}
+function toggleFav(id){
+  const i = FAV.indexOf(id); if (i >= 0) FAV.splice(i, 1); else FAV.push(id);
+  saveShop(); updateShopCounts(); pushShop();
+  if (document.getElementById('accountModal').classList.contains('open')) renderAccountData();
+  if (document.getElementById('listModal').classList.contains('open')) renderShopList();
+}
+function toggleCart(id){
+  const i = CART.indexOf(id); if (i >= 0) CART.splice(i, 1); else CART.push(id);
+  saveShop(); updateShopCounts(); pushShop();
+  if (document.getElementById('accountModal').classList.contains('open')) renderAccountData();
+  if (document.getElementById('listModal').classList.contains('open')) renderShopList();
+}
+function cardActions(id){
+  const fav = FAV.indexOf(id) >= 0, cart = CART.indexOf(id) >= 0;
+  return '<div class="card-actions">' +
+    '<button class="circle' + (fav ? ' on' : '') + '" data-fav="' + esc(id) + '" onclick="event.stopPropagation();toggleFav(\'' + esc(id) + '\')">' + (fav ? '♥' : '♡') + '</button>' +
+    '<button class="circle' + (cart ? ' on' : '') + '" data-cart="' + esc(id) + '" onclick="event.stopPropagation();toggleCart(\'' + esc(id) + '\')">' + (cart ? '🛒✓' : '🛒') + '</button>' +
+    '<a class="ask-link" href="https://t.me/IP_Grudanov_bot?start=ask_' + encodeURIComponent(id) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Задать вопрос</a>' +
+    '</div>';
+}
+function bindGalleries(root){
+  (root || document).querySelectorAll('.gallery-track').forEach(function(track){
+    const imgs = track.querySelectorAll('img');
+    if (!imgs.length) return;
+    track.addEventListener('scroll', function(){
+      const idx = Math.min(imgs.length, Math.max(1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth)) + 1));
+      const count = track.parentNode.querySelector('.gallery-count');
+      if (count) count.textContent = idx + ' / ' + imgs.length;
+    }, { passive: true });
+  });
 }
 function render(){
   const el = document.getElementById('grid');
@@ -373,30 +486,121 @@ function render(){
     if (!q) return true;
     return [it.title, it.address, it.description, TYPE_NAMES[it.type] || ''].join(' ').toLowerCase().includes(q);
   });
-  if (!list.length) { el.innerHTML = '<div class="empty">Подходящих объектов пока нет. Напишите в чат — подберём вариант и сообщим, когда появится новое помещение.</div>'; return; }
+  if (!list.length) { el.innerHTML = '<div class="empty">Подходящих объектов пока нет.</div>'; return; }
   el.innerHTML = list.map(function(it){
-    const img = (it.photos && it.photos[0]) ? it.photos[0] : '';
-    return '<article class="prop" data-id="' + esc(it.id) + '">' +
-      '<div class="img">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(it.title || '') + '">' : '') + '<span class="badge">' + esc(TYPE_NAMES[it.type] || 'Объект') + '</span></div>' +
+    const id = String(it.id || '');
+    const photos = (Array.isArray(it.photos) ? it.photos : []).filter(Boolean);
+    const gallery = photos.length ? '<div class="img card-gallery"><div class="gallery-track">' + photos.map(function(u){ return '<img src="' + esc(u) + '" alt="' + esc(it.title || '') + '" loading="lazy">'; }).join('') + '</div><div class="gallery-count">1 / ' + photos.length + '</div><span class="badge">' + esc(TYPE_NAMES[it.type] || 'Объект') + '</span></div>' : '<div class="img"><span class="badge">' + esc(TYPE_NAMES[it.type] || 'Объект') + '</span></div>';
+    return '<article class="prop" data-id="' + esc(id) + '">' + gallery +
       '<div class="body"><h3>' + esc(it.title || 'Объект') + '</h3>' +
       '<div class="addr">' + esc(it.address || 'Беловский район') + '</div>' +
       '<div class="desc">' + esc(it.description || '') + '</div>' +
-      '<div class="foot"><div><div class="price">' + esc(money(it.price)) + '</div><div class="area">' + (it.area ? esc(it.area) + ' м²' : '') + '</div></div><span style="color:#b37f00;font-weight:800">→</span></div></div></article>';
+      '<div class="foot"><div><div class="price">' + esc(money(it.price)) + '</div><div class="area">' + (it.area ? esc(it.area) + ' м²' : '') + '</div></div><span style="color:#b37f00;font-weight:800">→</span></div>' +
+      cardActions(id) + '</div></article>';
   }).join('');
   el.querySelectorAll('.prop').forEach(function(card){ card.onclick = function(){ openModal(card.dataset.id); }; });
+  el.querySelectorAll('[data-fav], [data-cart]').forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); }; });
+  bindGalleries(el); updateShopCounts();
 }
 function openModal(id){
   const it = listings.find(function(x){return String(x.id) === String(id);});
   if (!it) return;
+  currentId = String(it.id || '');
   const photos = (it.photos && it.photos.length) ? it.photos : [];
   document.getElementById('gal').innerHTML = photos.length ? photos.map(function(u){return '<img src="' + esc(u) + '" alt="' + esc(it.title || '') + '">';}).join('') : '<div style="width:100%;height:280px;display:flex;align-items:center;justify-content:center;color:#7a7a7a;background:#f2f2f2">Фото пока нет</div>';
+  document.getElementById('galCount').textContent = photos.length ? ('1 / ' + photos.length) : '';
   document.getElementById('m-title').textContent = it.title || 'Объект';
   document.getElementById('m-meta').innerHTML = '<span>' + esc(TYPE_NAMES[it.type] || '') + '</span>' + (it.area ? '<span>' + esc(it.area) + ' м²</span>' : '') + '<span>' + esc(it.address || 'Беловский район') + '</span>';
   document.getElementById('m-desc').textContent = it.description || 'Описание уточняйте в чате.';
+  const ask = document.getElementById('m-ask'); if (ask) ask.href = 'https://t.me/IP_Grudanov_bot?start=ask_' + encodeURIComponent(currentId);
+  updateShopCounts();
   document.getElementById('modal').classList.add('open');
+  const gal = document.getElementById('gal');
+  if (gal && photos.length) gal.scrollLeft = 0;
+}
+function bindModalGallery(){
+  const gal = document.getElementById('gal'); if (!gal) return;
+  gal.addEventListener('scroll', function(){
+    const imgs = gal.querySelectorAll('img');
+    if (!imgs.length) return;
+    const idx = Math.min(imgs.length, Math.max(1, Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth)) + 1));
+    const c = document.getElementById('galCount'); if (c) c.textContent = idx + ' / ' + imgs.length;
+  }, { passive: true });
+}
+function renderShopList(){
+  const kind = document.getElementById('listModal').getAttribute('data-kind') || 'fav';
+  const ids = kind === 'cart' ? CART : FAV;
+  document.getElementById('listTitle').textContent = kind === 'cart' ? 'Корзина' : 'Избранное';
+  const items = ids.map(function(id){ return listings.find(function(x){ return String(x.id) === String(id); }); }).filter(Boolean);
+  if (!items.length) { document.getElementById('listBody').innerHTML = '<div class="empty">' + (kind === 'cart' ? 'Корзина пуста.' : 'В избранном ничего нет.') + '</div>'; return; }
+  let total = 0;
+  document.getElementById('listBody').innerHTML = items.map(function(it){
+    const n = Number(it.price) || 0; total += n;
+    return '<div class="record"><b>' + esc(it.title || 'Объект') + '</b><div>' + esc(money(it.price)) + '</div><button class="circle" onclick="' + (kind === 'cart' ? 'toggleCart' : 'toggleFav') + '(\'' + esc(String(it.id)) + '\')">×</button></div>';
+  }).join('') + (kind === 'cart' && total ? '<h3>Итого: ' + total.toLocaleString('ru-RU') + ' ₽/мес</h3>' : '');
+}
+function showShopList(kind){
+  const m = document.getElementById('listModal'); m.setAttribute('data-kind', kind);
+  renderShopList(); m.classList.add('open');
+}
+function closeListModal(){ document.getElementById('listModal').classList.remove('open'); }
+function openAccountModal(){
+  document.getElementById('accountModal').classList.add('open');
+  if (SITE_TOKEN) loadSiteAccount(false);
+  else {
+    document.getElementById('accountLogin').style.display = 'block';
+    document.getElementById('accountData').style.display = 'none';
+  }
+}
+function closeAccountModal(){ document.getElementById('accountModal').classList.remove('open'); }
+function renderAccountData(){
+  const m = SITE_ME || {};
+  const b = Array.isArray(m.bookings) ? m.bookings : [];
+  const l = Array.isArray(m.leads) ? m.leads : [];
+  let paid = 0, avg = 0, rated = 0;
+  l.forEach(function(x){ if (x.is_paid && x.amount) paid += Number(x.amount) || 0; });
+  b.forEach(function(x){ if (x.rating) { avg += Number(x.rating) || 0; rated++; } });
+  const avgText = rated ? (avg / rated).toFixed(1) + ' / 5' : '—';
+  let html = '<div class="profile-card" style="border:1px solid #eee8d8;border-radius:14px;padding:13px;margin-bottom:10px"><div style="font-size:18px;font-weight:800">' + esc(m.name || 'Покупатель') + '</div>' + (m.phone ? '<div style="font-size:13px;color:#777">' + esc(m.phone) + '</div>' : '') + '</div>';
+  html += '<div class="stat-grid"><div class="stat"><b>' + b.length + '</b><span>Мои записи</span></div><div class="stat"><b>' + l.length + '</b><span>Мои обращения</span></div><div class="stat"><b>' + (paid ? paid.toLocaleString('ru-RU') + ' ₽' : '—') + '</b><span>Оплачено</span></div><div class="stat"><b>' + avgText + '</b><span>Средняя оценка</span></div></div>';
+  html += '<div class="info-card"><h3>Быстрый доступ</h3><div class="actions" style="display:flex;gap:8px"><button class="circle" onclick="closeAccountModal();showShopList(\'fav\')">♡ ' + FAV.length + '</button><button class="circle" onclick="closeAccountModal();showShopList(\'cart\')">🛒 ' + CART.length + '</button></div></div>';
+  html += '<div class="info-card"><h3>Профиль</h3><div class="info-row"><span>Имя</span><b>' + esc(m.name || '—') + '</b></div>' + (m.phone ? '<div class="info-row"><span>Телефон</span><b>' + esc(m.phone) + '</b></div>' : '') + '</div>';
+  html += '<div class="info-card"><h3>Мои записи</h3>' + (b.length ? b.map(function(x){ return '<div class="record"><b>' + esc(x.service || 'Запись') + '</b><div>' + esc(x.slot || '') + '</div><div style="color:#777">' + esc(x.status || '') + (x.branch ? ' · ' + esc(x.branch) : '') + (x.price ? ' · ' + esc(x.price) + ' ₽' : '') + (x.rating ? ' · оценка ' + esc(x.rating) + '/5' : '') + '</div></div>'; }).join('') : '<div class="empty">Записей пока нет.</div>') + '</div>';
+  html += '<div class="info-card"><h3>Мои обращения</h3>' + (l.length ? l.map(function(x){ return '<div class="record"><b>' + esc(x.service || x.problem || 'Обращение') + '</b>' + (x.problem ? '<div>' + esc(x.problem) + '</div>' : '') + '<div style="color:#777">' + esc(x.created_at || '') + ' · ' + esc(x.status || '') + '</div></div>'; }).join('') : '<div class="empty">Обращений пока нет.</div>') + '</div>';
+  document.getElementById('accountData').innerHTML = html;
+}
+async function loadSiteAccount(silent){
+  try {
+    const r = await fetch(BASE + '/api/buyer/me?client_id=' + CLIENT, { headers: { 'x-buyer-token': SITE_TOKEN } });
+    const j = await r.json();
+    if (!j || !j.ok || !j.identified) { if (!silent) { SITE_TOKEN = ''; try { localStorage.removeItem(shopKey('token')); } catch(e) {} document.getElementById('accountLogin').style.display='block'; document.getElementById('accountData').style.display='none'; } return; }
+    SITE_ME = j;
+    const sf = Array.isArray(j.favorites) ? j.favorites : [];
+    const sc = Array.isArray(j.cart) ? j.cart : [];
+    FAV = Array.from(new Set(FAV.concat(sf)));
+    CART = Array.from(new Set(CART.concat(sc)));
+    saveShop(); updateShopCounts();
+    if (FAV.length || CART.length) pushShop();
+    renderAccountData();
+    document.getElementById('accountLogin').style.display = 'none';
+    document.getElementById('accountData').style.display = 'block';
+  } catch(e) { if (!silent) alert('Не удалось загрузить кабинет'); }
+}
+async function onTelegramAuth(user){
+  try {
+    const r = await fetch(BASE + '/api/buyer/site-auth', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ client_id: CLIENT, user: user }) });
+    const j = await r.json();
+    if (!j || !j.ok) throw new Error((j && j.error) || 'Ошибка входа');
+    SITE_TOKEN = j.token;
+    try { localStorage.setItem(shopKey('token'), SITE_TOKEN); } catch(e) {}
+    if (FAV.length || CART.length) pushShop();
+    await loadSiteAccount(false);
+  } catch(e) { alert((e && e.message) || 'Не удалось войти'); }
 }
 document.getElementById('modalClose').onclick = function(){ document.getElementById('modal').classList.remove('open'); };
 document.getElementById('modal').addEventListener('click', function(e){ if (e.target.id === 'modal') document.getElementById('modal').classList.remove('open'); });
+document.getElementById('listModal').addEventListener('click', function(e){ if (e.target.id === 'listModal') closeListModal(); });
+document.getElementById('accountModal').addEventListener('click', function(e){ if (e.target.id === 'accountModal') closeAccountModal(); });
 document.getElementById('filters').querySelectorAll('button').forEach(function(b){
   b.onclick = function(){
     document.getElementById('filters').querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
@@ -404,13 +608,14 @@ document.getElementById('filters').querySelectorAll('button').forEach(function(b
   };
 });
 document.getElementById('search').addEventListener('input', function(e){ query = e.target.value || ''; render(); });
-
+bindModalGallery();
+loadShop();
 fetch(API).then(function(r){ return r.json(); }).then(function(j){
   applySettings(j.settings || {});
   listings = Array.isArray(j.items) ? j.items : [];
   render();
 }).catch(function(){
-  document.getElementById('grid').innerHTML = '<div class="empty">Не удалось загрузить объекты. Напишите в чат — подберём вариант.</div>';
+  document.getElementById('grid').innerHTML = '<div class="empty">Не удалось загрузить объекты.</div>';
 });
 </script>
 <script>
